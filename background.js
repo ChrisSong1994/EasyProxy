@@ -394,8 +394,26 @@ const setProxy = async () => {
 
   const pacScript = getPacScript(currentProxy.host, currentProxy.port);
 
+  let proxyConfig;
+  // Firefox 不支持 pac_script，需要使用 autoConfigUrl
+  if (navigator.userAgent.includes("Firefox")) {
+    proxyConfig = {
+      proxyType: "autoConfig",
+      autoConfigUrl:
+        "data:application/x-ns-proxy-autoconfig;charset=utf-8," +
+        encodeURIComponent(pacScript),
+    };
+  } else {
+    proxyConfig = {
+      mode: "pac_script",
+      pacScript: {
+        data: pacScript,
+      },
+    };
+  }
+
   chrome.proxy.settings.set({
-    value: { mode: "pac_script", pacScript: { data: pacScript } },
+    value: proxyConfig,
     scope: "regular",
   });
 

@@ -24,3 +24,5 @@
 3. 打开 Firefox，进入 `about:debugging#/runtime/this-firefox`。
 4. 点击 `临时载入附加组件...`。
 5. 选择目录中的 `manifest.json` 文件。
+
+![加载 Firefox 扩展](./snapshot/%E6%88%AA%E5%9B%BE2.png)
