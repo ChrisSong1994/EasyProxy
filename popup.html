@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 320px;
+        padding: 15px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      h3 {
+        margin-top: 0;
+        margin-bottom: 6px;
+        font-size: 16px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      .proxy-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 15px 0;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .proxy-item {
+        display: flex;
+        align-items: center;
+        padding: 8px;
+        border-radius: 4px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .proxy-item:hover {
+        background-color: #f5f5f5;
+      }
+      .proxy-item.selected {
+        background-color: #fef4e8;
+        border-color: #f18c1b;
+      }
+
+      .proxy-info {
+        flex-grow: 1;
+        margin-left: 10px;
+      }
+      .proxy-name {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .proxy-detail {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .delete-btn {
+        color: #dc3545;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 22px;
+        display: none;
+        cursor: pointer;
+      }
+      .proxy-item:hover .delete-btn {
+        display: block;
+      }
+      .proxy-item.default .delete-btn {
+        /* display: none !important; */
+      }
+
+      .add-form {
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+      }
+      .form-group {
+        margin-bottom: 10px;
+      }
+      label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+        color: #555;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 8px;
+        cursor: pointer;
+        background-color: #f18c1b;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .btn-primary:hover {
+        background-color: #d67a14;
+      }
+
+      /* Switch Toggle */
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+      }
+      .switch input { 
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 20px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: #f18c1b;
+      }
+      input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+
+      /* Radio button style */
+      .radio-check {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #999;
+        border-radius: 50%;
+        position: relative;
+      }
+      .selected .radio-check {
+        border-color: #f18c1b;
+      }
+      .selected .radio-check::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 8px;
+        height: 8px;
+        background-color: #f18c1b;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header-row">
+      <span style="font-weight: 500; font-size: 16px;">启用代理</span>
+      <label class="switch">
+        <input type="checkbox" id="proxyToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <h3>选择代理</h3>
+    <ul id="proxyList" class="proxy-list">
+      <!-- 代理项将在这里注入 -->
+    </ul>
+
+    <div class="add-form">
+      <h3>添加新代理</h3>
+      <div class="form-group">
+        <label>代理名称</label>
+        <input type="text" id="newName" placeholder="我的代理" />
+      </div>
+      <div class="form-group">
+        <label>代理地址 (主机:端口)</label>
+        <input type="text" id="newAddress" placeholder="127.0.0.1:7890" />
+      </div>
+      <button id="addBtn" class="btn-primary">添加代理</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
