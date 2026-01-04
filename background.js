@@ -5,6 +5,7 @@ const defaultProxy = {
   port: 7890,
 };
 
+
 const getPacScript = (host, port) => `
 function FindProxyForURL(url, host) {
   if (isPlainHostName(host) || host === "localhost" || host === "127.0.0.1") return "DIRECT";
